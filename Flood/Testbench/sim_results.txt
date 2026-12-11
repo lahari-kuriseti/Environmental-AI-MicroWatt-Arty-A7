@@ -1,2 +1,0 @@
-tb_flood.vhdl:81:9:@2820ns:(report note): RESULT: vectors=139  mismatches=0  handshake_errors=0
-tb_flood.vhdl:84:13:@2820ns:(report note): PASS: VHDL matches the integer Python model on all vectors
