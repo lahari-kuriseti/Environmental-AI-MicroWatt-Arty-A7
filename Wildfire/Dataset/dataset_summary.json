@@ -1,0 +1,36 @@
+{
+  "total_rows": 1825,
+  "date_start": "2021-01-01",
+  "date_end": "2025-12-30",
+  "features": [
+    "temp_c",
+    "rh_pct",
+    "wind_mps",
+    "rain_mm",
+    "rain_deficit_30d",
+    "prev_hotspots"
+  ],
+  "label_thresholds": {
+    "0_Low": "next_day_hotspots == 0",
+    "1_Moderate": "1 <= next_day_hotspots <= 5",
+    "2_High": "6 <= next_day_hotspots <= 20",
+    "3_Critical": "next_day_hotspots > 20"
+  },
+  "splits": {
+    "train": 1277,
+    "val": 273,
+    "test": 275
+  },
+  "class_counts_total": {
+    "0": 255,
+    "1": 378,
+    "2": 596,
+    "3": 596
+  },
+  "class_counts_test": {
+    "0": 50,
+    "1": 71,
+    "2": 93,
+    "3": 61
+  }
+}
