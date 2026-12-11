@@ -1,0 +1,18 @@
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+
+# GHDL simulation files
+*.o
+*.cf
+*.vcd
+*.ghw
+/tb_pollution_dataset
+/tb_pollution_decision_tree
+
+# Vivado generated files
+.Xil/
+*.jou
+*.log
+*.wdb
