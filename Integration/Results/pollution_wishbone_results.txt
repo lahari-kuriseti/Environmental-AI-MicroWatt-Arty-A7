@@ -1,0 +1,7 @@
+Integration/Testbench/tb_pollution_peripheral.vhdl:152:13:@255ns:(report note): TEST 1 PASSED: Class = 0
+Integration/Testbench/tb_pollution_peripheral.vhdl:152:13:@455ns:(report note): TEST 2 PASSED: Class = 1
+Integration/Testbench/tb_pollution_peripheral.vhdl:152:13:@655ns:(report note): TEST 3 PASSED: Class = 1
+Integration/Testbench/tb_pollution_peripheral.vhdl:152:13:@855ns:(report note): TEST 4 PASSED: Class = 0
+Integration/Testbench/tb_pollution_peripheral.vhdl:152:13:@1055ns:(report note): TEST 5 PASSED: Class = 0
+Integration/Testbench/tb_pollution_peripheral.vhdl:205:9:@1055ns:(report note): ALL WISHBONE POLLUTION TESTS PASSED!
+simulation stopped @1055ns
