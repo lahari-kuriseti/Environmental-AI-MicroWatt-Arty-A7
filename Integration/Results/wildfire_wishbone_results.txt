@@ -1,0 +1,17 @@
+Wildfire AI & Wishbone Peripheral Verification Results
+======================================================
+Model: Binary Critical (==3) DecisionTreeClassifier (max_depth=5, min_samples_leaf=10)
+Features: 12 leak-free features (doy_cos, doy_sin, hotspots_14d_mean, hotspots_3d_mean,
+          hotspots_lag1, hotspots_lag2, prev_hotspots, rain_7d_sum, rain_mm, rh_pct,
+          temp_c, wind_mps)
+Output: 2-bit binary risk ("00" = Non-Critical, "01" = Critical)
+
+Python Evaluation (272 held-out test rows):
+- Test Accuracy: 0.8529
+- Macro F1: 0.7622
+- Float-vs-Quantized Mismatches: 0 across all 1,811 rows (train=1267, val=272, test=272)
+
+GHDL Simulation Verification (--std=08):
+- tb_wildfire.vhdl: 272 vectors tested, 0 mismatches (@10915ns)
+- tb_environmental_ai_peripheral.vhdl: 25 vectors tested, 0 errors (@11325ns)
+- tb_integration.vhdl (HAZARD_SELECT=2): 10 vectors tested, 0 errors (@9425ns)
