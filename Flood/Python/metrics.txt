@@ -1,0 +1,39 @@
+FLOOD CLASSIFIER - training and evaluation report
+Dataset: Kerala monthly rainfall 1901-2018 (smaranjitghose/floodater, MIT); 118 rows, 117 usable (1901 lost to the lag feature)
+Target: FLOODS == YES -> class 1 (59 of 117 years)
+Label check: 'ANNUAL RAINFALL > 2914.6' reproduces the label in 116 of 117 years (checked on full data),
+  so ANNUAL RAINFALL and YEAR are excluded from the inputs (target leakage).
+Candidate inputs: 12 monthly totals (mm) + PREV_JJAS (previous year's Jun-Sep total, mm); top 5 by ANOVA F on TRAIN only
+Selected features (fixed order x0..x4): ['MAY', 'JUN', 'JUL', 'AUG', 'SEP']
+Scale: floor(mm x 10) -> unsigned 16-bit (largest value used 15265 of 65535)
+
+Chronological split (no shuffling):
+  train 1902-1982 (81 yrs, 57% flood)   validation 1983-1999 (17 yrs, 29% flood)   test 2000-2018 (19 yrs, 42% flood)
+
+Depth tuning on validation (selection rule: highest F1, ties -> shallower):
+  depth 4    acc 0.7647  prec 0.5714  rec 0.8000  F1 0.6667   [[TN 9, FP 3], [FN 1, TP 4]]   <- chosen
+  depth 5    acc 0.7059  prec 0.5000  rec 0.6000  F1 0.5455   [[TN 9, FP 3], [FN 2, TP 3]]
+  depth 6    acc 0.7059  prec 0.5000  rec 0.6000  F1 0.5455   [[TN 9, FP 3], [FN 2, TP 3]]
+
+Chosen model: DecisionTreeClassifier(max_depth=4); depth 4, 13 leaves
+Final results (rows = actual, cols = predicted):
+  train      acc 0.9753  prec 0.9783  rec 0.9783  F1 0.9783   [[TN 34, FP 1], [FN 1, TP 45]]
+  validation acc 0.7647  prec 0.5714  rec 0.8000  F1 0.6667   [[TN 9, FP 3], [FN 1, TP 4]]
+  TEST       acc 0.7895  prec 0.6667  rec 1.0000  F1 0.8000   [[TN 7, FP 4], [FN 0, TP 8]]
+  test always-predict-majority baseline accuracy: 0.5789
+  test set is only 19 years (8 flood years): treat these numbers as indicative, not precise
+
+Integer model (floor(value x 10)): float vs integer predictions differ on 0 of 117 years
+Integer thresholds (go left when input <= threshold):
+  node 0: x1 (JUN) <= 6188   [618.8 mm]
+  node 1: x4 (SEP) <= 3052   [305.2 mm]
+  node 2: x3 (AUG) <= 5827   [582.7 mm]
+  node 3: x1 (JUN) <= 5986   [598.6 mm]
+  node 6: x2 (JUL) <= 6468   [646.8 mm]
+  node 9: x1 (JUN) <= 3851   [385.1 mm]
+  node 10: x3 (AUG) <= 5221   [522.1 mm]
+  node 14: x2 (JUL) <= 4869   [486.9 mm]
+  node 15: x0 (MAY) <= 3780   [378.0 mm]
+  node 18: x3 (AUG) <= 2937   [293.7 mm]
+  node 19: x2 (JUL) <= 7437   [743.7 mm]
+  node 22: x0 (MAY) <= 1266   [126.6 mm]
