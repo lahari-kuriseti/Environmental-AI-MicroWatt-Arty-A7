@@ -1,0 +1,110 @@
+diff --git a/soc.vhdl b/soc.vhdl
+index 539b26e..2219039 100644
+--- a/soc.vhdl
++++ b/soc.vhdl
+@@ -188,6 +188,11 @@ architecture behaviour of soc is
+     signal dram_at_0     : std_ulogic;
+     signal do_core_reset : std_ulogic_vector(NCPUS-1 downto 0);
+     signal alt_reset     : std_ulogic;
++    
++    signal audio_wb_m2s : wb_io_master_out;
++    signal audio_wb_s2m : wb_io_slave_out;
++    signal audio_irq    : std_logic;
++
+     signal wb_syscon_in  : wb_io_master_out;
+     signal wb_syscon_out : wb_io_slave_out;
+     signal tb_ctrl       : timebase_ctrl;
+@@ -224,6 +229,13 @@ architecture behaviour of soc is
+     signal wb_gpio_out   : wb_io_slave_out;
+     signal gpio_intr     : std_ulogic := '0';
+ 
++    -- Environmental AI peripheral signals:
++    signal wb_env_ai_in   : wb_io_master_out;
++    signal wb_env_ai_out  : wb_io_slave_out;
++    signal env_ai_sel     : std_logic_vector(1 downto 0);
++    signal env_ai_done    : std_logic;
++    signal env_ai_risk    : std_logic_vector(1 downto 0);
++
+     -- Main memory signals:
+     signal wb_bram_in     : wishbone_master_out;
+     signal wb_bram_out    : wishbone_slave_out;
+@@ -264,6 +276,7 @@ architecture behaviour of soc is
+                            SLAVE_IO_UART1,
+                            SLAVE_IO_SPI_FLASH,
+                            SLAVE_IO_GPIO,
++                           SLAVE_IO_ENV_AI,
+                            SLAVE_IO_EXTERNAL);
+     signal current_io_decode : slave_io_type;
+ 
+@@ -275,6 +288,7 @@ architecture behaviour of soc is
+     signal io_cycle_ics       : std_ulogic;
+     signal io_cycle_spi_flash : std_ulogic;
+     signal io_cycle_gpio      : std_ulogic;
++    signal io_cycle_env_ai    : std_ulogic;
+     signal io_cycle_external  : std_ulogic;
+ 
+     signal core_run_out       : std_ulogic_vector(NCPUS-1 downto 0);
+@@ -681,6 +695,7 @@ begin
+                 io_cycle_ics       <= '0';
+                 io_cycle_spi_flash <= '0';
+                 io_cycle_gpio      <= '0';
++                io_cycle_env_ai    <= '0';
+                 io_cycle_external  <= '0';
+                 wb_sio_out.cyc     <= '0';
+                 wb_ext_is_dram_init <= '0';
+@@ -748,6 +763,9 @@ begin
+                 elsif std_match(match, x"C0007") then
+                     slave_io := SLAVE_IO_GPIO;
+                     io_cycle_gpio <= '1';
++                elsif std_match(match, x"C0008") then
++                    slave_io := SLAVE_IO_ENV_AI;
++                    io_cycle_env_ai <= '1';
+                 else
+                     io_cycle_none <= '1';
+                 end if;
+@@ -775,6 +793,9 @@ begin
+         wb_gpio_in <= wb_sio_out;
+         wb_gpio_in.cyc <= io_cycle_gpio;
+ 
++    wb_env_ai_in <= wb_sio_out;
++    wb_env_ai_in.cyc <= io_cycle_env_ai;
++
+ 	 -- Only give xics 8 bits of wb addr (for now...)
+ 	wb_xics_icp_in <= wb_sio_out;
+ 	wb_xics_icp_in.adr <= (others => '0');
+@@ -808,6 +829,8 @@ begin
+ 	    wb_sio_in <= wb_spiflash_out;
+         when SLAVE_IO_GPIO =>
+             wb_sio_in <= wb_gpio_out;
++        when SLAVE_IO_ENV_AI =>
++            wb_sio_in <= wb_env_ai_out;
+ 	end case;
+ 
+         -- Default response, ack & return all 1's
+@@ -1034,6 +1057,26 @@ begin
+                 );
+     end generate;
+ 
++    env_ai0: entity work.environmental_ai_peripheral
++        generic map(
++            ADDR_WIDTH => 8
++        )
++        port map(
++            clk          => system_clk,
++            rst          => rst_gpio,
++            wb_adr_i     => std_logic_vector(wb_env_ai_in.adr(5 downto 0)) & "00",
++            wb_dat_i     => std_logic_vector(wb_env_ai_in.dat),
++            std_ulogic_vector(wb_dat_o) => wb_env_ai_out.dat,
++            wb_we_i      => wb_env_ai_in.we,
++            wb_stb_i     => wb_env_ai_in.stb,
++            wb_cyc_i     => wb_env_ai_in.cyc,
++            wb_ack_o     => wb_env_ai_out.ack,
++            hazard_sel_o => env_ai_sel,
++            done_o       => env_ai_done,
++            risk_o       => env_ai_risk
++        );
++    wb_env_ai_out.stall <= '0';
++
+     -- Assign external interrupts
+     interrupts: process(all)
+     begin
