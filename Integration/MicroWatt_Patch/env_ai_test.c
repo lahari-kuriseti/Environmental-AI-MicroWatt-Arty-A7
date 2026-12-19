@@ -34,18 +34,29 @@ static uint32_t run_inference(uint32_t hazard_sel, const uint32_t *inputs, int n
 int main(void) {
     console_init();
 
-    // Sample vectors (replace with vectors from your test vector files)
+    // Sample vectors for Pollution & Flood (replace later with real test vector rows if needed)
     uint32_t pollution_vec[5] = { 10, 20, 30, 40, 50 };
     uint32_t flood_vec[5]     = { 100, 200, 150, 80, 60 };
-    uint32_t wildfire_vec[12] = { 0, 0, 1, 2, 1, 0, 0, 5, 0, 30, 35, 10 };
 
-    uint32_t p_res = run_inference(0, pollution_vec, 5);
-    uint32_t f_res = run_inference(1, flood_vec, 5);
-    uint32_t w_res = run_inference(2, wildfire_vec, 12);
+    // Real quantized vectors from Wildfire/vectors/test_vectors.csv
+    uint32_t wf_crit[12] = { 954, 1999, 6793, 5933, 200, 15000, 4600, 230, 70, 4658, 8844, 182 }; // exp 1
+    uint32_t wf_non[12]  = { 971, 2000, 7900, 8500, 15000, 2600, 200, 17, 213, 5373, 8820, 253 }; // exp 0
 
-    print_result("Pollution result: ", p_res);
-    print_result("Flood result:     ", f_res);
-    print_result("Wildfire result:  ", w_res);
+    uint32_t p_res  = run_inference(0, pollution_vec, 5);
+    uint32_t f_res  = run_inference(1, flood_vec, 5);
+    uint32_t w_crit = run_inference(2, wf_crit, 12);
+    uint32_t w_non  = run_inference(2, wf_non, 12);
+
+    print_result("Pollution result:              ", p_res);
+    print_result("Flood result:                  ", f_res);
+    print_result("Wildfire Critical (exp 1):     ", w_crit);
+    print_result("Wildfire Non-Critical (exp 0): ", w_non);
+
+    if (w_crit == 1 && w_non == 0) {
+        print_str("Wildfire Check: PASS (1/0)\n");
+    } else {
+        print_str("Wildfire Check: FAIL\n");
+    }
 
     while (1);
     return 0;

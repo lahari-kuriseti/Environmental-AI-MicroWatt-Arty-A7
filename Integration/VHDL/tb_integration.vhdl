@@ -163,7 +163,7 @@ begin
     if not endfile(vec_file) then
       readline(vec_file, line_buf); -- skip header
     end if;
-    while (not endfile(vec_file)) and (w_cnt < 10) loop
+    while (not endfile(vec_file)) and (w_cnt < 272) loop
       readline(vec_file, line_buf);
       if line_buf'length > 0 then
         for i in 0 to 11 loop
