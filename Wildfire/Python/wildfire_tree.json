@@ -1,0 +1,477 @@
+{
+ "features": [
+  "doy_cos",
+  "doy_sin",
+  "hotspots_14d_mean",
+  "hotspots_3d_mean",
+  "hotspots_lag1",
+  "hotspots_lag2",
+  "prev_hotspots",
+  "rain_7d_sum",
+  "rain_mm",
+  "rh_pct",
+  "temp_c",
+  "wind_mps"
+ ],
+ "nodes": [
+  {
+   "id": 0,
+   "feature": "prev_hotspots",
+   "threshold_float": 18.5,
+   "threshold_uint16": 1850,
+   "left": 1,
+   "right": 26,
+   "class": null
+  },
+  {
+   "id": 1,
+   "feature": "hotspots_3d_mean",
+   "threshold_float": 23.166666984558105,
+   "threshold_uint16": 2316,
+   "left": 2,
+   "right": 17,
+   "class": null
+  },
+  {
+   "id": 2,
+   "feature": "rh_pct",
+   "threshold_float": 79.03999710083008,
+   "threshold_uint16": 7903,
+   "left": 3,
+   "right": 10,
+   "class": null
+  },
+  {
+   "id": 3,
+   "feature": "doy_cos",
+   "threshold_float": 0.7641701400279999,
+   "threshold_uint16": 1764,
+   "left": 4,
+   "right": 7,
+   "class": null
+  },
+  {
+   "id": 4,
+   "feature": "doy_sin",
+   "threshold_float": 0.33931201696395874,
+   "threshold_uint16": 1339,
+   "left": 5,
+   "right": 6,
+   "class": null
+  },
+  {
+   "id": 5,
+   "feature": null,
+   "threshold_float": null,
+   "threshold_uint16": null,
+   "left": null,
+   "right": null,
+   "class": 0
+  },
+  {
+   "id": 6,
+   "feature": null,
+   "threshold_float": null,
+   "threshold_uint16": null,
+   "left": null,
+   "right": null,
+   "class": 0
+  },
+  {
+   "id": 7,
+   "feature": "prev_hotspots",
+   "threshold_float": 12.5,
+   "threshold_uint16": 1250,
+   "left": 8,
+   "right": 9,
+   "class": null
+  },
+  {
+   "id": 8,
+   "feature": null,
+   "threshold_float": null,
+   "threshold_uint16": null,
+   "left": null,
+   "right": null,
+   "class": 0
+  },
+  {
+   "id": 9,
+   "feature": null,
+   "threshold_float": null,
+   "threshold_uint16": null,
+   "left": null,
+   "right": null,
+   "class": 1
+  },
+  {
+   "id": 10,
+   "feature": "temp_c",
+   "threshold_float": 27.825000762939453,
+   "threshold_uint16": 7782,
+   "left": 11,
+   "right": 14,
+   "class": null
+  },
+  {
+   "id": 11,
+   "feature": "prev_hotspots",
+   "threshold_float": 4.5,
+   "threshold_uint16": 450,
+   "left": 12,
+   "right": 13,
+   "class": null
+  },
+  {
+   "id": 12,
+   "feature": null,
+   "threshold_float": null,
+   "threshold_uint16": null,
+   "left": null,
+   "right": null,
+   "class": 0
+  },
+  {
+   "id": 13,
+   "feature": null,
+   "threshold_float": null,
+   "threshold_uint16": null,
+   "left": null,
+   "right": null,
+   "class": 0
+  },
+  {
+   "id": 14,
+   "feature": "wind_mps",
+   "threshold_float": 5.365000009536743,
+   "threshold_uint16": 536,
+   "left": 15,
+   "right": 16,
+   "class": null
+  },
+  {
+   "id": 15,
+   "feature": null,
+   "threshold_float": null,
+   "threshold_uint16": null,
+   "left": null,
+   "right": null,
+   "class": 0
+  },
+  {
+   "id": 16,
+   "feature": null,
+   "threshold_float": null,
+   "threshold_uint16": null,
+   "left": null,
+   "right": null,
+   "class": 0
+  },
+  {
+   "id": 17,
+   "feature": "rh_pct",
+   "threshold_float": 40.14500045776367,
+   "threshold_uint16": 4014,
+   "left": 18,
+   "right": 19,
+   "class": null
+  },
+  {
+   "id": 18,
+   "feature": null,
+   "threshold_float": null,
+   "threshold_uint16": null,
+   "left": null,
+   "right": null,
+   "class": 1
+  },
+  {
+   "id": 19,
+   "feature": "hotspots_lag2",
+   "threshold_float": 31.5,
+   "threshold_uint16": 3150,
+   "left": 20,
+   "right": 23,
+   "class": null
+  },
+  {
+   "id": 20,
+   "feature": "rain_mm",
+   "threshold_float": 0.0950000025331974,
+   "threshold_uint16": 9,
+   "left": 21,
+   "right": 22,
+   "class": null
+  },
+  {
+   "id": 21,
+   "feature": null,
+   "threshold_float": null,
+   "threshold_uint16": null,
+   "left": null,
+   "right": null,
+   "class": 1
+  },
+  {
+   "id": 22,
+   "feature": null,
+   "threshold_float": null,
+   "threshold_uint16": null,
+   "left": null,
+   "right": null,
+   "class": 0
+  },
+  {
+   "id": 23,
+   "feature": "wind_mps",
+   "threshold_float": 2.5399999618530273,
+   "threshold_uint16": 253,
+   "left": 24,
+   "right": 25,
+   "class": null
+  },
+  {
+   "id": 24,
+   "feature": null,
+   "threshold_float": null,
+   "threshold_uint16": null,
+   "left": null,
+   "right": null,
+   "class": 0
+  },
+  {
+   "id": 25,
+   "feature": null,
+   "threshold_float": null,
+   "threshold_uint16": null,
+   "left": null,
+   "right": null,
+   "class": 0
+  },
+  {
+   "id": 26,
+   "feature": "prev_hotspots",
+   "threshold_float": 40.5,
+   "threshold_uint16": 4050,
+   "left": 27,
+   "right": 40,
+   "class": null
+  },
+  {
+   "id": 27,
+   "feature": "hotspots_3d_mean",
+   "threshold_float": 60.33333396911621,
+   "threshold_uint16": 6033,
+   "left": 28,
+   "right": 35,
+   "class": null
+  },
+  {
+   "id": 28,
+   "feature": "rain_mm",
+   "threshold_float": 0.6800000071525574,
+   "threshold_uint16": 68,
+   "left": 29,
+   "right": 32,
+   "class": null
+  },
+  {
+   "id": 29,
+   "feature": "prev_hotspots",
+   "threshold_float": 32.5,
+   "threshold_uint16": 3250,
+   "left": 30,
+   "right": 31,
+   "class": null
+  },
+  {
+   "id": 30,
+   "feature": null,
+   "threshold_float": null,
+   "threshold_uint16": null,
+   "left": null,
+   "right": null,
+   "class": 0
+  },
+  {
+   "id": 31,
+   "feature": null,
+   "threshold_float": null,
+   "threshold_uint16": null,
+   "left": null,
+   "right": null,
+   "class": 1
+  },
+  {
+   "id": 32,
+   "feature": "hotspots_lag1",
+   "threshold_float": 26.5,
+   "threshold_uint16": 2650,
+   "left": 33,
+   "right": 34,
+   "class": null
+  },
+  {
+   "id": 33,
+   "feature": null,
+   "threshold_float": null,
+   "threshold_uint16": null,
+   "left": null,
+   "right": null,
+   "class": 0
+  },
+  {
+   "id": 34,
+   "feature": null,
+   "threshold_float": null,
+   "threshold_uint16": null,
+   "left": null,
+   "right": null,
+   "class": 0
+  },
+  {
+   "id": 35,
+   "feature": "hotspots_lag2",
+   "threshold_float": 23.5,
+   "threshold_uint16": 2350,
+   "left": 36,
+   "right": 37,
+   "class": null
+  },
+  {
+   "id": 36,
+   "feature": null,
+   "threshold_float": null,
+   "threshold_uint16": null,
+   "left": null,
+   "right": null,
+   "class": 1
+  },
+  {
+   "id": 37,
+   "feature": "rh_pct",
+   "threshold_float": 47.71999931335449,
+   "threshold_uint16": 4771,
+   "left": 38,
+   "right": 39,
+   "class": null
+  },
+  {
+   "id": 38,
+   "feature": null,
+   "threshold_float": null,
+   "threshold_uint16": null,
+   "left": null,
+   "right": null,
+   "class": 1
+  },
+  {
+   "id": 39,
+   "feature": null,
+   "threshold_float": null,
+   "threshold_uint16": null,
+   "left": null,
+   "right": null,
+   "class": 0
+  },
+  {
+   "id": 40,
+   "feature": "prev_hotspots",
+   "threshold_float": 91.0,
+   "threshold_uint16": 9100,
+   "left": 41,
+   "right": 48,
+   "class": null
+  },
+  {
+   "id": 41,
+   "feature": "hotspots_lag2",
+   "threshold_float": 71.5,
+   "threshold_uint16": 7150,
+   "left": 42,
+   "right": 45,
+   "class": null
+  },
+  {
+   "id": 42,
+   "feature": "rain_7d_sum",
+   "threshold_float": 7.84499979019165,
+   "threshold_uint16": 784,
+   "left": 43,
+   "right": 44,
+   "class": null
+  },
+  {
+   "id": 43,
+   "feature": null,
+   "threshold_float": null,
+   "threshold_uint16": null,
+   "left": null,
+   "right": null,
+   "class": 1
+  },
+  {
+   "id": 44,
+   "feature": null,
+   "threshold_float": null,
+   "threshold_uint16": null,
+   "left": null,
+   "right": null,
+   "class": 1
+  },
+  {
+   "id": 45,
+   "feature": "hotspots_14d_mean",
+   "threshold_float": 59.14285659790039,
+   "threshold_uint16": 5914,
+   "left": 46,
+   "right": 47,
+   "class": null
+  },
+  {
+   "id": 46,
+   "feature": null,
+   "threshold_float": null,
+   "threshold_uint16": null,
+   "left": null,
+   "right": null,
+   "class": 0
+  },
+  {
+   "id": 47,
+   "feature": null,
+   "threshold_float": null,
+   "threshold_uint16": null,
+   "left": null,
+   "right": null,
+   "class": 1
+  },
+  {
+   "id": 48,
+   "feature": "hotspots_lag2",
+   "threshold_float": 329.0,
+   "threshold_uint16": 32900,
+   "left": 49,
+   "right": 50,
+   "class": null
+  },
+  {
+   "id": 49,
+   "feature": null,
+   "threshold_float": null,
+   "threshold_uint16": null,
+   "left": null,
+   "right": null,
+   "class": 1
+  },
+  {
+   "id": 50,
+   "feature": null,
+   "threshold_float": null,
+   "threshold_uint16": null,
+   "left": null,
+   "right": null,
+   "class": 1
+  }
+ ]
+}
